@@ -445,7 +445,7 @@
 
   function initLobby() {
     el.topbarSubtitle.textContent = activeModule.title + " • " + activeModule.subtitle;
-    el.lobbyTitle.textContent = "Mini Quiz Tryout Brevet Pajak: " + activeModule.title;
+    el.lobbyTitle.textContent = "Latihan Brevet Pajak: " + activeModule.title;
     el.lobbyDesc.textContent = activeModule.description;
     el.statTotalQ.textContent = String(activeModule.questions.length);
 
@@ -920,10 +920,10 @@
     } else if (score >= 70) {
       el.resPredicateIcon.appendChild(createIcon("medal"));
       el.resPredicateIcon.style.color = "var(--primary)";
-      el.resPredicateBadge.textContent = "Lulus Standar Tryout";
+      el.resPredicateBadge.textContent = "Lulus Standar Latihan";
       el.resPredicateBadge.classList.add("predicate-pass");
       el.resSummaryDesc.textContent =
-        "Anda sudah melampaui batas kelulusan tryout (70). Tinjau kembali soal yang masih keliru untuk menyempurnakan pemahaman.";
+        "Anda sudah melampaui batas kelulusan latihan (70). Tinjau kembali soal yang masih keliru untuk menyempurnakan pemahaman.";
     } else {
       el.resPredicateIcon.appendChild(createIcon("bulb"));
       el.resPredicateIcon.style.color = "var(--flag)";
