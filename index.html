@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tryout Brevet Pajak: PPh Pasal 21 &amp; Simulator SPT PPh OP Coretax</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="simulatorSpt.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="ambient-orb orb-1"></span>
+    <span class="ambient-orb orb-2"></span>
+    <span class="ambient-orb orb-3"></span>
+  </div>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-badge" aria-hidden="true">
+            <svg class="icon-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2l7 3v6c0 5-3.5 9.2-7 11-3.5-1.8-7-6-7-11V5l7-3z" />
+              <path d="M9 12l2 2 4-4" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1>Tryout Brevet Pajak</h1>
+            <p id="topbarSubtitle">Latihan Soal Pilihan Ganda &amp; Pembahasan Instan</p>
+          </div>
+        </div>
+        <nav class="module-nav" aria-label="Pilih Modul Latihan">
+          <button type="button" id="navTryoutPph21" class="module-tab active" aria-current="page">Tryout PPh 21</button>
+          <button type="button" id="navSimulatorSpt" class="module-tab">Simulator SPT Coretax</button>
+        </nav>
+        <div class="topbar-actions">
+          <a id="btnOpenNewTab" class="btn btn-outline-light btn-sm hidden" href="#" target="_blank" rel="noopener noreferrer" title="Buka aplikasi di tab baru agar lebih leluasa">
+            <span>Buka di Tab Baru ↗</span>
+          </a>
+          <button type="button" id="btnToggleTheme" class="btn btn-icon-pill" aria-label="Ganti tema terang atau gelap" title="Ganti Tema Terang / Gelap">
+            <span id="themeIconWrap" class="btn-icon-svg" aria-hidden="true"></span>
+            <span id="themeLabelText" class="theme-label">Mode Gelap</span>
+          </button>
+          <button type="button" id="btnOpenRef" class="btn btn-outline-light">
+            <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5z" />
+              <path d="M3 10h18M9 3v18" />
+            </svg>
+            <span>Tabel Referensi</span>
+          </button>
+          <button type="button" id="btnBackLobby" class="btn btn-ghost-light hidden">
+            <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 11l9-8 9 8" />
+              <path d="M5 10v10a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V10" />
+            </svg>
+            <span>Beranda</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- LOBBY VIEW -->
+    <main id="viewLobby" class="container view-section">
+      <section class="hero-card hero-split">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="badge-dot" aria-hidden="true"></span>
+            <span>Materi 01 • PMK 168/2023, PP 58/2023 &amp; PMK 66/2023</span>
+          </div>
+          <h2 id="lobbyTitle">Mini Quiz Tryout Brevet Pajak: PPh Pasal 21</h2>
+          <p id="lobbyDesc" class="hero-desc"></p>
+
+          <div class="hero-stats">
+            <div class="stat-pill">
+              <div class="stat-icon stat-icon-indigo" aria-hidden="true">
+                <svg class="anim-pulse-soft" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="8" y1="13" x2="16" y2="13" />
+                  <line x1="8" y1="17" x2="13" y2="17" />
+                </svg>
+              </div>
+              <div>
+                <span class="stat-value" id="statTotalQ">50</span>
+                <span class="stat-label">Total Soal Tryout</span>
+              </div>
+            </div>
+            <div class="stat-pill">
+              <div class="stat-icon stat-icon-sky" aria-hidden="true">
+                <svg class="anim-float-micro" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="14" rx="2" />
+                  <path d="M7 21h10" />
+                  <path d="M9 11l2 2 4-4" />
+                </svg>
+              </div>
+              <div>
+                <span class="stat-value">5 Opsi</span>
+                <span class="stat-label">Pilihan Ganda A–E</span>
+              </div>
+            </div>
+            <div class="stat-pill">
+              <div class="stat-icon stat-icon-emerald" aria-hidden="true">
+                <svg class="anim-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                </svg>
+              </div>
+              <div>
+                <span class="stat-value">Instan</span>
+                <span class="stat-label">Kunci &amp; Pembahasan</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="source-box">
+            <div class="source-box-head">
+              <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+              </svg>
+              <h3>Sumber Materi Resmi (Folder <code>PPh 21</code>)</h3>
+            </div>
+            <ul id="sourceList" class="source-list"></ul>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-illustration-wrap">
+            <svg class="hero-svg" viewBox="0 0 320 280" fill="none">
+              <defs>
+                <linearGradient id="heroCardGrad" x1="40" y1="30" x2="260" y2="240" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.16" />
+                  <stop offset="100%" stop-color="#10b981" stop-opacity="0.18" />
+                </linearGradient>
+                <linearGradient id="docGrad" x1="80" y1="45" x2="230" y2="235" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#2563eb" />
+                  <stop offset="100%" stop-color="#4f46e5" />
+                </linearGradient>
+              </defs>
+
+              <!-- Backdrop glow -->
+              <circle cx="160" cy="142" r="108" fill="url(#heroCardGrad)" class="svg-pulse-glow" />
+
+              <!-- Main Tax Document Card -->
+              <g class="svg-float-slow">
+                <rect x="78" y="42" width="154" height="192" rx="18" fill="var(--surface)" stroke="var(--border)" stroke-width="2" />
+                <rect x="96" y="64" width="68" height="12" rx="6" fill="url(#docGrad)" opacity="0.88" />
+                <rect x="96" y="88" width="118" height="8" rx="4" fill="var(--border)" />
+                <rect x="96" y="106" width="96" height="8" rx="4" fill="var(--border)" />
+
+                <!-- Mini quiz rows -->
+                <rect x="96" y="128" width="118" height="24" rx="8" fill="var(--primary-soft)" stroke="#93c5fd" stroke-width="1.2" />
+                <circle cx="110" cy="140" r="5" fill="#2563eb" />
+                <rect x="122" y="136" width="74" height="7" rx="3.5" fill="#60a5fa" />
+
+                <rect x="96" y="160" width="118" height="24" rx="8" fill="var(--correct-bg)" stroke="#6ee7b7" stroke-width="1.2" />
+                <circle cx="110" cy="172" r="5" fill="#10b981" />
+                <rect x="122" y="168" width="66" height="7" rx="3.5" fill="#34d399" />
+
+                <rect x="96" y="192" width="118" height="24" rx="8" fill="var(--surface-subtle)" stroke="var(--border)" stroke-width="1.2" />
+                <circle cx="110" cy="204" r="5" fill="#94a3b8" />
+                <rect x="122" y="200" width="54" height="7" rx="3.5" fill="#cbd5e1" />
+              </g>
+
+              <!-- Floating Verified Check Badge -->
+              <g class="svg-float-badge">
+                <circle cx="242" cy="84" r="28" fill="#10b981" />
+                <circle cx="242" cy="84" r="33" stroke="#10b981" stroke-opacity="0.3" stroke-width="4" />
+                <path d="M231 84l7 7 15-15" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+
+              <!-- Floating Tax % Pill -->
+              <g class="svg-float-pill">
+                <rect x="28" y="156" width="76" height="36" rx="12" fill="var(--navy)" />
+                <text x="66" y="179" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700" font-family="sans-serif">PPh 21</text>
+              </g>
+
+              <!-- Twinkle Stars -->
+              <path class="svg-twinkle" d="M58 64l3 8 8 3-8 3-3 8-3-8-8-3 8-3 3-8z" fill="#f59e0b" />
+              <path class="svg-twinkle-delay" d="M258 188l2.5 6.5 6.5 2.5-6.5 2.5-2.5 6.5-2.5-6.5-6.5-2.5 6.5-2.5 2.5-6.5z" fill="#3b82f6" />
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <section class="lobby-grid">
+        <div class="card setup-card">
+          <div class="card-heading-icon">
+            <span class="heading-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3" />
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.79 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+              </svg>
+            </span>
+            <h3>Pengaturan Tryout</h3>
+          </div>
+
+          <div class="form-group">
+            <label for="selectCategory">Cakupan Sub-Materi</label>
+            <select id="selectCategory" class="form-control">
+              <option value="ALL">Semua Sub-Materi (50 Soal Lengkap)</option>
+            </select>
+          </div>
+
+          <div class="form-group toggle-row">
+            <div>
+              <label for="toggleShuffle" class="toggle-title">Acak Urutan Soal</label>
+              <p class="toggle-hint">Opsi A–E tetap berurutan, hanya urutan nomor soal yang diacak.</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="toggleShuffle" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div id="resumeBanner" class="resume-banner hidden">
+            <div class="resume-info">
+              <strong>Progres Tersimpan Ditemukan</strong>
+              <p id="resumeText"></p>
+            </div>
+            <div class="resume-actions">
+              <button type="button" id="btnResumeQuiz" class="btn btn-primary">
+                <span>Lanjutkan Tryout</span>
+              </button>
+              <button type="button" id="btnRestartFresh" class="btn btn-outline">
+                Mulai Baru
+              </button>
+            </div>
+          </div>
+
+          <div id="startActions" class="start-actions">
+            <button type="button" id="btnStartQuiz" class="btn btn-primary btn-lg btn-glow">
+              <svg class="btn-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+              <span>Mulai Tryout Sekarang</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="card guide-card">
+          <div class="card-heading-icon">
+            <span class="heading-icon-box heading-icon-emerald" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                <line x1="12" y1="17" x2="12.01" y2="17" />
+              </svg>
+            </span>
+            <h3>Cara Mengerjakan</h3>
+          </div>
+
+          <ol class="guide-steps">
+            <li>Pilih salah satu pilihan jawaban (<strong>A</strong>, <strong>B</strong>, <strong>C</strong>, <strong>D</strong>, atau <strong>E</strong>).</li>
+            <li>Klik tombol <strong>Kirim Jawaban</strong> untuk setiap soal.</li>
+            <li>Jawaban yang benar beserta <strong>pembahasan &amp; dasar hukumnya</strong> akan langsung muncul seketika tanpa menunggu semua soal selesai.</li>
+            <li>Pantau progres, skor, serta lencana <em>streak</em> jawaban benar melalui bilah status &amp; panel <strong>Navigasi Soal (1–50)</strong>.</li>
+            <li>Buka <strong>Tabel Referensi</strong> kapan saja untuk melihat PTKP, Pasal 17, atau kalkulator cepat lapisan TER A/B/C.</li>
+          </ol>
+          <div class="shortcut-note">
+            <strong>Pintasan Keyboard:</strong> <code>A–E</code> / <code>1–5</code> pilih jawaban • <code>Enter</code> kirim / lanjut soal • <code>←</code> / <code>→</code> pindah soal.
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- QUIZ VIEW -->
+    <main id="viewQuiz" class="container view-section hidden">
+      <!-- Live Quiz Status Strip -->
+      <section class="quiz-status-bar card">
+        <div class="status-left">
+          <span id="answeredChip" class="status-chip status-progress">
+            <svg class="chip-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 11l3 3L22 4" />
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+            </svg>
+            <span>Terjawab: <strong id="lblAnsweredCount">0</strong> / <strong id="lblTotalCount">50</strong></span>
+          </span>
+          <span id="correctChip" class="status-chip status-correct">
+            <svg class="chip-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M9 12l2 2 4-4" />
+            </svg>
+            <span>Benar: <strong id="lblCorrectCount">0</strong></span>
+          </span>
+          <span id="wrongChip" class="status-chip status-wrong">
+            <svg class="chip-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M15 9l-6 6M9 9l6 6" />
+            </svg>
+            <span>Salah: <strong id="lblWrongCount">0</strong></span>
+          </span>
+          <span id="streakChip" class="status-chip status-streak hidden">
+            <svg class="chip-svg anim-flame" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.7 2.3c.3 2.5-.6 4.4-2.2 6-1.2 1.2-1.9 2.5-1.9 4.2 0 1.4.8 2.6 2 3.2-.4-.8-.3-1.9.4-2.7.8-.9 1.6-1.7 1.8-3 1.9 1.2 3.2 3.2 3.2 5.4a4.9 4.9 0 0 1-4.9 4.9A5.4 5.4 0 0 1 5.7 15c0-3.2 2-5.9 4.2-8.2 1.2-1.3 2.4-2.6 2.8-4.5z" />
+            </svg>
+            <span>Streak <strong id="lblStreakCount">0</strong>×</span>
+          </span>
+          <span id="timerChip" class="status-chip status-timer">
+            <svg class="chip-svg anim-pulse-soft" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <polyline points="12 7 12 12 15 14" />
+            </svg>
+            <span>Waktu: <strong id="lblTimer">00:00</strong></span>
+          </span>
+        </div>
+        <div class="status-right">
+          <button type="button" id="btnToggleNavMobile" class="btn btn-outline btn-sm mobile-only">
+            Daftar Soal (<span id="lblMobileNavCounter">1/50</span>)
+          </button>
+          <button type="button" id="btnFinishQuizTop" class="btn btn-secondary btn-sm">
+            <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" />
+              <line x1="4" y1="22" x2="4" y2="15" />
+            </svg>
+            <span>Selesai &amp; Lihat Hasil</span>
+          </button>
+        </div>
+      </section>
+
+      <div class="progress-track" aria-hidden="true">
+        <div id="progressBarFill" class="progress-fill" style="width: 0%;"></div>
+      </div>
+
+      <div class="quiz-layout">
+        <!-- Main Question Column -->
+        <section class="question-column">
+          <article id="questionCard" class="card question-card">
+            <div class="question-meta">
+              <span class="q-number" id="qNumberBadge">Soal 1 dari 50</span>
+              <div class="q-tags">
+                <span class="tag tag-category" id="qCategoryBadge">Kategori</span>
+                <span class="tag tag-difficulty" id="qDifficultyBadge">Dasar</span>
+              </div>
+            </div>
+
+            <div id="qText" class="question-text"></div>
+
+            <!-- Optional Structured Data Table (e.g. TER Snippet or Pay Summary) -->
+            <div id="qDataTableWrap" class="question-table-wrap hidden">
+              <div id="qDataTableTitle" class="question-table-title"></div>
+              <div class="table-scroll">
+                <table id="qDataTable" class="data-table"></table>
+              </div>
+            </div>
+
+            <!-- Options List A-E -->
+            <div id="optionsList" class="options-list" role="radiogroup" aria-label="Pilihan Jawaban"></div>
+
+            <!-- Primary & Navigation Controls -->
+            <div class="question-actions">
+              <div class="action-left">
+                <button type="button" id="btnPrevQuestion" class="btn btn-outline">
+                  ← Sebelumnya
+                </button>
+                <button type="button" id="btnFlagQuestion" class="btn btn-flag">
+                  <svg class="btn-svg icon-flag-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+                  </svg>
+                  <span id="flagBtnText">Tandai Ragu-Ragu</span>
+                </button>
+              </div>
+              <div class="action-right">
+                <button type="button" id="btnSubmitAnswer" class="btn btn-primary btn-submit-send" disabled>
+                  <svg class="btn-svg icon-send-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="22" y1="2" x2="11" y2="13" />
+                    <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                  </svg>
+                  <span id="submitBtnText">Kirim Jawaban</span>
+                </button>
+                <button type="button" id="btnNextQuestion" class="btn btn-next">
+                  Berikutnya →
+                </button>
+              </div>
+            </div>
+
+            <!-- Instant Explanation Panel (Appears ONLY after clicking Kirim Jawaban) -->
+            <section id="explanationPanel" class="explanation-panel hidden" aria-live="polite">
+              <div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
+              <div class="explanation-header">
+                <div class="verdict-left">
+                  <span id="explanationVerdictIcon" class="verdict-icon" aria-hidden="true"></span>
+                  <span id="explanationVerdictBadge" class="verdict-badge"></span>
+                </div>
+                <span id="explanationKeyText" class="verdict-key"></span>
+              </div>
+              <div class="explanation-body">
+                <h4>Pembahasan</h4>
+                <div id="explanationText" class="explanation-text"></div>
+              </div>
+              <div class="explanation-footer">
+                <svg class="footer-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                </svg>
+                <span class="source-label">Sumber / Dasar Hukum:</span>
+                <span id="explanationSource" class="source-value"></span>
+              </div>
+            </section>
+          </article>
+        </section>
+
+        <!-- Question Navigator Sidebar -->
+        <aside id="navSidebar" class="nav-sidebar">
+          <div class="card nav-card">
+            <div class="nav-header">
+              <h3>Navigasi Soal</h3>
+              <button type="button" id="btnCloseNavMobile" class="btn-icon mobile-only" aria-label="Tutup daftar soal">
+                ✕
+              </button>
+            </div>
+            <div id="navGrid" class="nav-grid"></div>
+            <div class="nav-legend">
+              <span class="legend-item"><i class="dot dot-current"></i> Aktif</span>
+              <span class="legend-item"><i class="dot dot-correct"></i> Benar</span>
+              <span class="legend-item"><i class="dot dot-wrong"></i> Salah</span>
+              <span class="legend-item"><i class="dot dot-flagged"></i> Ragu</span>
+              <span class="legend-item"><i class="dot dot-unanswered"></i> Belum</span>
+            </div>
+            <button type="button" id="btnFinishQuizSide" class="btn btn-secondary btn-full">
+              Selesai &amp; Lihat Hasil Akhir
+            </button>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- RESULT VIEW -->
+    <main id="viewResult" class="container view-section hidden">
+      <section class="card result-hero">
+        <div class="result-score-ring-wrap">
+          <svg class="score-ring-svg" viewBox="0 0 140 140" aria-hidden="true">
+            <circle class="score-ring-track" cx="70" cy="70" r="58" />
+            <circle id="scoreRingProgress" class="score-ring-progress" cx="70" cy="70" r="58" />
+          </svg>
+          <div class="score-ring-center">
+            <span class="score-number" id="resScoreValue">0</span>
+            <span class="score-unit">Skor / 100</span>
+          </div>
+        </div>
+
+        <div class="result-summary-text">
+          <div class="predicate-row">
+            <span id="resPredicateIcon" class="predicate-icon" aria-hidden="true"></span>
+            <span id="resPredicateBadge" class="predicate-badge">Hasil Tryout</span>
+          </div>
+          <h2>Ringkasan Hasil Tryout PPh Pasal 21</h2>
+          <p id="resSummaryDesc"></p>
+          <div class="result-metrics">
+            <div class="metric-item metric-correct">
+              <strong id="resCorrectCount">0</strong>
+              <span>Benar</span>
+            </div>
+            <div class="metric-item metric-wrong">
+              <strong id="resWrongCount">0</strong>
+              <span>Salah</span>
+            </div>
+            <div class="metric-item metric-unanswered">
+              <strong id="resUnansweredCount">0</strong>
+              <span>Belum Dijawab</span>
+            </div>
+            <div class="metric-item metric-time">
+              <strong id="resDuration">00:00</strong>
+              <span>Durasi</span>
+            </div>
+          </div>
+          <div class="result-actions">
+            <button type="button" id="btnRetryWrong" class="btn btn-primary hidden">
+              Latih Ulang Soal yang Salah
+            </button>
+            <button type="button" id="btnRetryAll" class="btn btn-secondary">
+              Ulangi Tryout (50 Soal)
+            </button>
+            <button type="button" id="btnResultToLobby" class="btn btn-outline">
+              Kembali ke Beranda
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card breakdown-card">
+        <h3>Analisis Penguasaan per Sub-Materi</h3>
+        <div id="categoryBreakdownList" class="breakdown-list"></div>
+      </section>
+
+      <section class="card review-card">
+        <div class="review-header">
+          <h3>Review Kunci &amp; Pembahasan</h3>
+          <div class="review-filters" role="tablist" aria-label="Filter Review Soal">
+            <button type="button" class="filter-btn active" data-filter="ALL">Semua</button>
+            <button type="button" class="filter-btn" data-filter="WRONG">Salah</button>
+            <button type="button" class="filter-btn" data-filter="CORRECT">Benar</button>
+            <button type="button" class="filter-btn" data-filter="UNANSWERED">Belum Dijawab</button>
+          </div>
+        </div>
+        <div id="reviewList" class="review-list"></div>
+      </section>
+    </main>
+
+    <!-- SIMULATOR SPT PPH OP CORETAX VIEW -->
+    <main id="viewSimulatorSpt" class="container spt-sim-container view-section hidden" aria-label="Simulator SPT Tahunan PPh Orang Pribadi Coretax"></main>
+
+    <!-- REFERENCE MODAL (PTKP, PASAL 17, TER HARIAN & BULANAN A/B/C) -->
+    <div id="refModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="refModalTitle">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <div>
+            <h3 id="refModalTitle">Tabel Referensi PPh Pasal 21</h3>
+            <p class="modal-subtitle">Berdasarkan PP 58/2023, PMK 168/2023, PP 68/2009 &amp; Materi PPh 21</p>
+          </div>
+          <button type="button" id="btnCloseRefModal" class="btn-icon" aria-label="Tutup modal referensi">
+            ✕
+          </button>
+        </div>
+
+        <div class="modal-tabs" role="tablist">
+          <button type="button" class="ref-tab active" data-tab="ptkp">PTKP &amp; Kategori TER</button>
+          <button type="button" class="ref-tab" data-tab="tarif">Pasal 17, Harian &amp; Pesangon</button>
+          <button type="button" class="ref-tab" data-tab="terA">TER Bulanan A</button>
+          <button type="button" class="ref-tab" data-tab="terB">TER Bulanan B</button>
+          <button type="button" class="ref-tab" data-tab="terC">TER Bulanan C</button>
+        </div>
+
+        <div id="refModalBody" class="modal-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/terReference.js"></script>
+  <script src="data/pph21.js"></script>
+  <script src="data/registry.js"></script>
+  <script src="data/sptCoretaxCases.js"></script>
+  <script src="app.js"></script>
+  <script src="simulatorSpt.js"></script>
+</body>
+</html>
