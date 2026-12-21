@@ -1,0 +1,7 @@
+# File sistem & referensi lokal (tidak di-publish ke GitHub Pages)
+.DS_Store
+PPh 21/
+SPT Coretax/
+dist/
+build-single.js
+publish.sh
