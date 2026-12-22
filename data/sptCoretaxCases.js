@@ -79,7 +79,7 @@
     "Hasil Sendiri", "Warisan", "Hibah", "Kredit / Pinjaman", "Lainnya"
   ];
 
-  const DEFAULT_GAS_URL = "";
+  const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbxRilsaIuNuEPFxnoQdp3aANdNkmsB954INDfh-WVZ9C06Xm5lPTFlcJiuRxFhz_BcN/exec";
 
   const GAS_SCRIPT_TEMPLATE = [
     "// Google Apps Script (Code.gs) - Rekap Simulator SPT PPh OP Coretax",
