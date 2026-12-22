@@ -2201,9 +2201,9 @@
         '<div class="spt-form-field full"><label for="sigPass">Passphrase / Kata Sandi Penandatanganan *</label><input id="sigPass" type="password" class="spt-input" placeholder="Masukkan passphrase simulasi (min. 4 karakter)" /></div>' +
       '</div>' +
       '<hr style="border:none;border-top:1px solid var(--border);margin:14px 0" />' +
-      '<p style="margin:0 0 8px;font-size:0.8rem;color:var(--text-muted)"><strong>Identitas Peserta</strong> (dicatat pada BPE &amp; rekap Google Drive pengajar):</p>' +
+      '<p style="margin:0 0 8px;font-size:0.8rem;color:var(--text-muted)"><strong>Identitas Peserta</strong> (dicatat pada BPE &amp; rekap pengajar):</p>' +
       '<div class="spt-form-grid">' +
-        '<div class="spt-form-field"><label for="partNama">Nama Peserta</label><input id="partNama" type="text" class="spt-input" value="' + esc(part.nama) + '" placeholder="Nama Anda" /></div>' +
+        '<div class="spt-form-field"><label for="partNama">Nama Peserta *</label><input id="partNama" type="text" class="spt-input" value="' + esc(part.nama) + '" placeholder="Masukkan nama lengkap Anda (wajib)" required /></div>' +
         '<div class="spt-form-field"><label for="partNim">NIM / NIP</label><input id="partNim" type="text" class="spt-input" value="' + esc(part.nim) + '" placeholder="Opsional" /></div>' +
         '<div class="spt-form-field full"><label for="partKelas">Kelas / Angkatan</label><input id="partKelas" type="text" class="spt-input" value="' + esc(part.kelas) + '" placeholder="Mis. Brevet A/B - Kelas Malam" /></div>' +
       '</div>' +
@@ -2218,6 +2218,12 @@
 
         footer.querySelector('[data-m="close"]').addEventListener("click", closeModal);
         btnConfirm.addEventListener("click", function () {
+          const nama = body.querySelector("#partNama").value.trim();
+          if (nama.length < 2) {
+            statusEl.textContent = "Nama Peserta wajib diisi (minimal 2 karakter) sebelum menandatangani dan melaporkan SPT.";
+            body.querySelector("#partNama").focus();
+            return;
+          }
           const pass = body.querySelector("#sigPass").value;
           if (!pass || pass.length < 4) {
             statusEl.textContent = "Passphrase simulasi minimal 4 karakter.";
@@ -2231,8 +2237,14 @@
 
         btnSubmit.addEventListener("click", function () {
           if (!confirmed) return;
+          const nama = body.querySelector("#partNama").value.trim();
+          if (nama.length < 2) {
+            statusEl.textContent = "Nama Peserta wajib diisi (minimal 2 karakter) sebelum menandatangani dan melaporkan SPT.";
+            body.querySelector("#partNama").focus();
+            return;
+          }
           const pInfo = {
-            nama: body.querySelector("#partNama").value.trim(),
+            nama: nama,
             nim: body.querySelector("#partNim").value.trim(),
             kelas: body.querySelector("#partKelas").value.trim()
           };
@@ -2288,6 +2300,12 @@
     }
 
     const c = reported.form.computed;
+    const ev = reported.evaluation || null;
+    const wrongList = ev && Array.isArray(ev.checks)
+      ? ev.checks.filter(function (ch) { return !ch.ok; }).map(function (ch) {
+          return ch.label + " (Isian: " + ch.userVal + " | Acuan: " + ch.expectedVal + ")";
+        })
+      : [];
     const payload = {
       app: "Simulator SPT PPh OP Coretax",
       submittedAt: reported.reportedAt,
@@ -2298,7 +2316,10 @@
       ntpn: reported.ntpn,
       participant: reported.participant,
       summary: {
-        scorePercent: reported.evaluation ? reported.evaluation.scorePercent : null,
+        scorePercent: ev ? ev.scorePercent : null,
+        passed: ev ? ev.passed : 0,
+        totalChecks: ev ? ev.total : 0,
+        wrongItems: wrongList.length > 0 ? wrongList.join("; ") : "Semua Benar",
         neto: c.angka2,
         pkp: c.angka6,
         pphTerutang: c.angka7,
@@ -2309,6 +2330,7 @@
         totalHarta: c.totalHarta,
         totalUtang: c.totalUtang
       },
+      evaluation: ev,
       detail: reported.form
     };
 
@@ -2368,7 +2390,7 @@
         '<tr><td class="label-cell">Nama Wajib Pajak</td><td>' + esc(caseObj.profile.nama) + '</td><td class="label-cell">Tahun Pajak</td><td>2025</td></tr>' +
         '<tr><td class="label-cell">Jenis SPT</td><td>SPT Tahunan PPh OP</td><td class="label-cell">Masa Pajak</td><td>' + esc(reported.periodeLabel) + '</td></tr>' +
         '<tr><td class="label-cell">Status SPT</td><td>' + esc(reported.form.header.status) + '</td><td class="label-cell">Saluran</td><td>Portal Wajib Pajak (Simulasi)</td></tr>' +
-        '<tr><td class="label-cell">Pembayaran</td><td>' + esc(reported.paymentMethod) + (reported.ntpn ? " (NTPN: " + esc(reported.ntpn) + ")" : "") + '</td><td class="label-cell">Skor Evaluasi</td><td>' + (reported.evaluation ? esc(reported.evaluation.scorePercent + "%") : "-") + '</td></tr>' +
+        '<tr><td class="label-cell">Pembayaran</td><td>' + esc(reported.paymentMethod) + (reported.ntpn ? " (NTPN: " + esc(reported.ntpn) + ")" : "") + '</td><td class="label-cell">Skor Evaluasi</td><td>' + (reported.evaluation ? esc(reported.evaluation.scorePercent + "% (" + reported.evaluation.passed + "/" + reported.evaluation.total + " Benar)") : "-") + '</td></tr>' +
         '<tr><td class="label-cell">PPh Terutang / Final</td><td>' + esc(caseObj.id === "umkm" ? formatRp(c.umkm.totalTerutang) + " (Final 0,5%)" : formatRp(c.angka7)) + '</td><td class="label-cell">Kurang/Lebih Bayar</td><td>' + esc(formatRp(c.angka11c)) + '</td></tr>' +
         '<tr><td class="label-cell">Peserta Latihan</td><td colspan="3">' + esc(pName + " | NIM/NIP: " + pNim + " | Kelas: " + pKelas) + '</td></tr>' +
       '</table>' +
